@@ -61,6 +61,85 @@
             font-weight: 400;
         }
 
+        /* ===== 筛选栏 ===== */
+        .filter-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+            flex-wrap: wrap;
+        }
+        .filter-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #64748b;
+            white-space: nowrap;
+            flex-shrink: 0;
+            letter-spacing: 0.3px;
+        }
+        .filter-chips {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            flex: 1;
+        }
+        .filter-chip {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5px 14px;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            font-size: 12px;
+            font-weight: 500;
+            color: #475569;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+        .filter-chip:hover {
+            background: rgba(255, 255, 255, 0.95);
+            border-color: rgba(0, 0, 0, 0.1);
+        }
+        .filter-chip input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+            width: 0;
+            height: 0;
+        }
+        .filter-chip.active {
+            background: #1e293b;
+            color: #fff;
+            border-color: #1e293b;
+            box-shadow: 0 2px 8px rgba(30, 41, 59, 0.2);
+        }
+        .filter-chip.active:hover {
+            background: #0f172a;
+        }
+        .filter-empty {
+            text-align: center;
+            padding: 24px 20px;
+            color: #94a3b8;
+            font-size: 14px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
+            margin-bottom: 20px;
+            border: 1px dashed rgba(0, 0, 0, 0.08);
+        }
+        .repo-card.filtered-out {
+            display: none !important;
+        }
+
         /* ===== 卡片网格 ===== */
         .repo-container {
             display: grid;
@@ -125,237 +204,76 @@
             color: #fff;
         }
         /* 原有配色 */
-        .original .repo-icon {
-            background: linear-gradient(135deg, #5b6abf, #7c5cbf);
-        }
-        .miaogongzi .repo-icon {
-            background: linear-gradient(135deg, #f0938a, #e4686b);
-        }
-        .sigma .repo-icon {
-            background: linear-gradient(135deg, #4a9ff5, #2d7bd9);
-        }
-        .md3 .repo-icon {
-            background: linear-gradient(135deg, #ff6b8a, #ee3b6b);
-        }
-        .md3diy .repo-icon {
-            background: linear-gradient(135deg, #ff8a8a, #e65a5a);
-        }
-        .t .repo-icon {
-            background: linear-gradient(135deg, #f9a825, #f57c00);
-        }
-        .cichen .repo-icon {
-            background: linear-gradient(135deg, #f1c40f, #e67e22);
-        }
-        .dandan .repo-icon {
-            background: linear-gradient(135deg, #f8b4c8, #f58ea0);
-        }
-        .youfeng .repo-icon {
-            background: linear-gradient(135deg, #a29bfe, #6c5ce7);
-        }
-        .suml1 .repo-icon {
-            background: linear-gradient(135deg, #a18cd1, #fbc2eb);
-        }
-        .archive .repo-icon {
-            background: linear-gradient(135deg, #78909c, #546e7a);
-        }
-        .readingr .repo-icon {
-            background: linear-gradient(135deg, #ff7675, #d63031);
-        }
-        .readingc .repo-icon {
-            background: linear-gradient(135deg, #00b894, #00a86b);
-        }
-        /* ===== 新增：阅读S ===== */
-        .readings .repo-icon {
-            background: linear-gradient(135deg, #38bdf8, #0369a1);
-        }
-        /* ===== 新增：阅读SK ===== */
-        .readingsk .repo-icon {
-            background: linear-gradient(135deg, #48cae4, #0077b6);
-        }
-        .jingshiro .repo-icon {
-            background: linear-gradient(135deg, #fd79a8, #e84393);
-        }
-        .legadong .repo-icon {
-            background: linear-gradient(135deg, #00b894, #00a86b);
-        }
-        .yuerong .repo-icon {
-            background: linear-gradient(135deg, #ff9a56, #f56a3b);
-        }
-        .legadopp .repo-icon {
-            background: linear-gradient(135deg, #a78bfa, #7c3aed);
-        }
-        .shutiao .repo-icon {
-            background: linear-gradient(135deg, #fdcb6e, #e17055);
-        }
-        .moting .repo-icon {
-            background: linear-gradient(135deg, #8e44ad, #6c3483);
-        }
-        .inkwell .repo-icon {
-            background: linear-gradient(135deg, #2c3e50, #1a252f);
-        }
-        .morealm .repo-icon {
-            background: linear-gradient(135deg, #00cec9, #0984e3);
-        }
-        .shuxiang .repo-icon {
-            background: linear-gradient(135deg, #6ab04c, #2d7d46);
-        }
-        .kaiyuan .repo-icon {
-            background: linear-gradient(135deg, #4facfe, #00f2fe);
-        }
-        .qysg .repo-icon {
-            background: linear-gradient(135deg, #4caf50, #2e7d32);
-        }
-        .manxia .repo-icon {
-            background: linear-gradient(135deg, #e17055, #d63031);
-        }
-        /* ===== 新增：随身听书 & 阿B听书 ===== */
-        .ssts .repo-icon {
-            background: linear-gradient(135deg, #43e97b, #38f9d7);
-        }
-        .abts .repo-icon {
-            background: linear-gradient(135deg, #fa709a, #fee140);
-        }
-        .hongmeng .repo-icon {
-            background: linear-gradient(135deg, #00b4aa, #00897b);
-        }
-        .tauri .repo-icon {
-            background: linear-gradient(135deg, #6c5ce7, #4834d4);
-        }
-        .ireader .repo-icon {
-            background: linear-gradient(135deg, #4a90e2, #2c5f8a);
-        }
-        .lightnovelreader .repo-icon {
-            background: linear-gradient(135deg, #27ae60, #1e8449);
-        }
-        /* ===== 新增：Wenku8 ===== */
-        .wenku8 .repo-icon {
-            background: linear-gradient(135deg, #a3e635, #65a30d);
-        }
-        .lumi .repo-icon {
-            background: linear-gradient(135deg, #667eea, #764ba2);
-        }
-        /* ===== 新增：墨知 ===== */
-        .mozhi .repo-icon {
-            background: linear-gradient(135deg, #2c3e50, #4a6741);
-        }
-        /* ===== 新增：墨本 ===== */
-        .moben .repo-icon {
-            background: linear-gradient(135deg, #4b6cb7, #182848);
-        }
-        .aidoku .repo-icon {
-            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
-        }
-        /* ===== 新增：小铺·番茄 ===== */
-        .xiaopufanqie .repo-icon {
-            background: linear-gradient(135deg, #e53935, #b71c1c);
-        }
-        .zhongfanqie .repo-icon {
-            background: linear-gradient(135deg, #f39c12, #d68910);
-        }
-        .pofanqie .repo-icon {
-            background: linear-gradient(135deg, #e74c3c, #b03a2e);
-        }
-        .dlmiyfanqie .repo-icon {
-            background: linear-gradient(135deg, #8e44ad, #6c3483);
-        }
-        .doctoroyyfanqie .repo-icon {
-            background: linear-gradient(135deg, #1abc9c, #148f77);
-        }
-        .bidabrainfanqie .repo-icon {
-            background: linear-gradient(135deg, #fd79a8, #e84393);
-        }
-        .mr .repo-icon {
-            background: linear-gradient(135deg, #8b5cf6, #d946ef);
-        }
-        .colortxt .repo-icon {
-            background: linear-gradient(135deg, #f093fb, #f5576c);
-        }
-        .nightreader .repo-icon {
-            background: linear-gradient(135deg, #2d3436, #636e72);
-        }
-        .kototoro .repo-icon {
-            background: linear-gradient(135deg, #6a11cb, #2575fc);
-        }
-        .readcat .repo-icon {
-            background: linear-gradient(135deg, #f093fb, #4facfe);
-        }
-        .reader .repo-icon {
-            background: linear-gradient(135deg, #4facfe, #00c6fb);
-        }
-        .yida .repo-icon {
-            background: linear-gradient(135deg, #fdcb6e, #e17055);
-        }
-        .mreading .repo-icon {
-            background: linear-gradient(135deg, #a855f7, #7c3aed);
-        }
-        /* ===== 新增：阅读D ===== */
-        .readingd .repo-icon {
-            background: linear-gradient(135deg, #6366f1, #4338ca);
-        }
-        .eso .repo-icon {
-            background: linear-gradient(135deg, #06b6d4, #0891b2);
-        }
-        /* ===== 新增配色 ===== */
-        .legadomac .repo-icon {
-            background: linear-gradient(135deg, #a0a0a0, #4a4a4a);
-        }
-        .sanmu .repo-icon {
-            background: linear-gradient(135deg, #2196f3, #0d47a1);
-        }
-        .legadox .repo-icon {
-            background: linear-gradient(135deg, #7c3aed, #4f46e5);
-        }
-        /* 玄卷 & Cmbok */
-        .xuanjuan .repo-icon {
-            background: linear-gradient(135deg, #4a90e2, #2c3e50);
-        }
-        .cmbok .repo-icon {
-            background: linear-gradient(135deg, #00b894, #00a86b);
-        }
-        /* 新增：爱看书 */
-        .aikanshu .repo-icon {
-            background: linear-gradient(135deg, #f9a825, #e67e22);
-        }
-        /* 新增：爱看阅读 */
-        .aikan .repo-icon {
-            background: linear-gradient(135deg, #f093fb, #f5576c);
-        }
-        /* 新增：Nexhub */
-        .nexhub .repo-icon {
-            background: linear-gradient(135deg, #4facfe, #2d7bd9);
-        }
-        /* 新增：LightRead */
-        .lightread .repo-icon {
-            background: linear-gradient(135deg, #a8e063, #56ab2f);
-        }
-        /* 新增：Legado Windows */
-        .legadowindows .repo-icon {
-            background: linear-gradient(135deg, #00b4d8, #023e8a);
-        }
-        /* 新增：阅读Vox */
-        .vox .repo-icon {
-            background: linear-gradient(135deg, #f7971e, #ffd200);
-        }
-        /* 新增：樱读 */
-        .sakura .repo-icon {
-            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
-        }
-        /* ===== 新增：Legado Reader ===== */
-        .legadoreader .repo-icon {
-            background: linear-gradient(135deg, #6ee7b7, #059669);
-        }
-        /* ===== 新增：墨读 ===== */
-        .modu .repo-icon {
-            background: linear-gradient(135deg, #c084fc, #6b21a8);
-        }
-        /* ===== 新增：阅读Ink ===== */
-        .readingink .repo-icon {
-            background: linear-gradient(135deg, #0ea5e9, #1e3a8a);
-        }
-        /* ===== 新增：TaleTin ===== */
-        .taletin .repo-icon {
-            background: linear-gradient(135deg, #fbbf24, #b45309);
-        }
+        .original .repo-icon { background: linear-gradient(135deg, #5b6abf, #7c5cbf); }
+        .miaogongzi .repo-icon { background: linear-gradient(135deg, #f0938a, #e4686b); }
+        .sigma .repo-icon { background: linear-gradient(135deg, #4a9ff5, #2d7bd9); }
+        .md3 .repo-icon { background: linear-gradient(135deg, #ff6b8a, #ee3b6b); }
+        .md3diy .repo-icon { background: linear-gradient(135deg, #ff8a8a, #e65a5a); }
+        .t .repo-icon { background: linear-gradient(135deg, #f9a825, #f57c00); }
+        .cichen .repo-icon { background: linear-gradient(135deg, #f1c40f, #e67e22); }
+        .dandan .repo-icon { background: linear-gradient(135deg, #f8b4c8, #f58ea0); }
+        .youfeng .repo-icon { background: linear-gradient(135deg, #a29bfe, #6c5ce7); }
+        .suml1 .repo-icon { background: linear-gradient(135deg, #a18cd1, #fbc2eb); }
+        .archive .repo-icon { background: linear-gradient(135deg, #78909c, #546e7a); }
+        .readingr .repo-icon { background: linear-gradient(135deg, #ff7675, #d63031); }
+        .readingc .repo-icon { background: linear-gradient(135deg, #00b894, #00a86b); }
+        .readings .repo-icon { background: linear-gradient(135deg, #38bdf8, #0369a1); }
+        .readingsk .repo-icon { background: linear-gradient(135deg, #48cae4, #0077b6); }
+        .jingshiro .repo-icon { background: linear-gradient(135deg, #fd79a8, #e84393); }
+        .legadong .repo-icon { background: linear-gradient(135deg, #00b894, #00a86b); }
+        .yuerong .repo-icon { background: linear-gradient(135deg, #ff9a56, #f56a3b); }
+        .legadopp .repo-icon { background: linear-gradient(135deg, #a78bfa, #7c3aed); }
+        .shutiao .repo-icon { background: linear-gradient(135deg, #fdcb6e, #e17055); }
+        .moting .repo-icon { background: linear-gradient(135deg, #8e44ad, #6c3483); }
+        .inkwell .repo-icon { background: linear-gradient(135deg, #2c3e50, #1a252f); }
+        .morealm .repo-icon { background: linear-gradient(135deg, #00cec9, #0984e3); }
+        .shuxiang .repo-icon { background: linear-gradient(135deg, #6ab04c, #2d7d46); }
+        .kaiyuan .repo-icon { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+        .qysg .repo-icon { background: linear-gradient(135deg, #4caf50, #2e7d32); }
+        .manxia .repo-icon { background: linear-gradient(135deg, #e17055, #d63031); }
+        .ssts .repo-icon { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+        .abts .repo-icon { background: linear-gradient(135deg, #fa709a, #fee140); }
+        .hongmeng .repo-icon { background: linear-gradient(135deg, #00b4aa, #00897b); }
+        .tauri .repo-icon { background: linear-gradient(135deg, #6c5ce7, #4834d4); }
+        .ireader .repo-icon { background: linear-gradient(135deg, #4a90e2, #2c5f8a); }
+        .lightnovelreader .repo-icon { background: linear-gradient(135deg, #27ae60, #1e8449); }
+        .wenku8 .repo-icon { background: linear-gradient(135deg, #a3e635, #65a30d); }
+        .lumi .repo-icon { background: linear-gradient(135deg, #667eea, #764ba2); }
+        .mozhi .repo-icon { background: linear-gradient(135deg, #2c3e50, #4a6741); }
+        .moben .repo-icon { background: linear-gradient(135deg, #4b6cb7, #182848); }
+        .aidoku .repo-icon { background: linear-gradient(135deg, #ff6b6b, #ee5a24); }
+        .xiaopufanqie .repo-icon { background: linear-gradient(135deg, #e53935, #b71c1c); }
+        .zhongfanqie .repo-icon { background: linear-gradient(135deg, #f39c12, #d68910); }
+        .pofanqie .repo-icon { background: linear-gradient(135deg, #e74c3c, #b03a2e); }
+        .dlmiyfanqie .repo-icon { background: linear-gradient(135deg, #8e44ad, #6c3483); }
+        .doctoroyyfanqie .repo-icon { background: linear-gradient(135deg, #1abc9c, #148f77); }
+        .bidabrainfanqie .repo-icon { background: linear-gradient(135deg, #fd79a8, #e84393); }
+        .mr .repo-icon { background: linear-gradient(135deg, #8b5cf6, #d946ef); }
+        .colortxt .repo-icon { background: linear-gradient(135deg, #f093fb, #f5576c); }
+        .nightreader .repo-icon { background: linear-gradient(135deg, #2d3436, #636e72); }
+        .kototoro .repo-icon { background: linear-gradient(135deg, #6a11cb, #2575fc); }
+        .readcat .repo-icon { background: linear-gradient(135deg, #f093fb, #4facfe); }
+        .reader .repo-icon { background: linear-gradient(135deg, #4facfe, #00c6fb); }
+        .yida .repo-icon { background: linear-gradient(135deg, #fdcb6e, #e17055); }
+        .mreading .repo-icon { background: linear-gradient(135deg, #a855f7, #7c3aed); }
+        .readingd .repo-icon { background: linear-gradient(135deg, #6366f1, #4338ca); }
+        .eso .repo-icon { background: linear-gradient(135deg, #06b6d4, #0891b2); }
+        .legadomac .repo-icon { background: linear-gradient(135deg, #a0a0a0, #4a4a4a); }
+        .sanmu .repo-icon { background: linear-gradient(135deg, #2196f3, #0d47a1); }
+        .legadox .repo-icon { background: linear-gradient(135deg, #7c3aed, #4f46e5); }
+        .xuanjuan .repo-icon { background: linear-gradient(135deg, #4a90e2, #2c3e50); }
+        .cmbok .repo-icon { background: linear-gradient(135deg, #00b894, #00a86b); }
+        .aikanshu .repo-icon { background: linear-gradient(135deg, #f9a825, #e67e22); }
+        .aikan .repo-icon { background: linear-gradient(135deg, #f093fb, #f5576c); }
+        .nexhub .repo-icon { background: linear-gradient(135deg, #4facfe, #2d7bd9); }
+        .lightread .repo-icon { background: linear-gradient(135deg, #a8e063, #56ab2f); }
+        .legadowindows .repo-icon { background: linear-gradient(135deg, #00b4d8, #023e8a); }
+        .vox .repo-icon { background: linear-gradient(135deg, #f7971e, #ffd200); }
+        .sakura .repo-icon { background: linear-gradient(135deg, #ff9a9e, #fad0c4); }
+        .legadoreader .repo-icon { background: linear-gradient(135deg, #6ee7b7, #059669); }
+        .modu .repo-icon { background: linear-gradient(135deg, #c084fc, #6b21a8); }
+        .readingink .repo-icon { background: linear-gradient(135deg, #0ea5e9, #1e3a8a); }
+        .taletin .repo-icon { background: linear-gradient(135deg, #fbbf24, #b45309); }
 
         .repo-title h2 {
             font-size: 18px;
@@ -604,6 +522,32 @@
             border-color: #1e293b;
         }
 
+        /* ===== 备用下载按钮（新增） ===== */
+        .fallback-block {
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px dashed rgba(0, 0, 0, 0.08);
+        }
+        .fallback-hint {
+            font-size: 12px;
+            color: #78350f;
+            margin-bottom: 8px;
+            opacity: 0.85;
+        }
+        .btn-backup {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(59, 130, 246, 0.25);
+            text-decoration: none;
+            border: none;
+        }
+        .btn-backup:hover {
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(59, 130, 246, 0.35);
+            color: #fff;
+        }
+
         /* ===== 标签 ===== */
         .tag {
             display: inline-block;
@@ -690,9 +634,7 @@
             margin: 0 auto 10px;
         }
         @keyframes spin {
-            to {
-                transform: rotate(360deg);
-            }
+            to { transform: rotate(360deg); }
         }
         .error {
             background: rgba(244, 67, 54, 0.05);
@@ -755,46 +697,24 @@
 
         /* ===== 响应式 ===== */
         @media (max-width: 767px) {
-            body {
-                padding: 10px;
-            }
-            .header {
-                padding: 20px 16px;
-            }
-            .header h1 {
-                font-size: 20px;
-            }
-            .repo-header {
-                padding: 14px 16px;
-            }
-            .version-container {
-                padding: 14px 14px 18px;
-            }
-            .download-actions {
-                flex-direction: column;
-            }
-            .download-actions .btn {
-                width: 100%;
-            }
-            .accelerated-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .footer-links {
-                gap: 6px 10px;
-            }
-            .footer-link {
-                font-size: 10px;
-            }
+            body { padding: 10px; }
+            .header { padding: 20px 16px; }
+            .header h1 { font-size: 20px; }
+            .repo-header { padding: 14px 16px; }
+            .version-container { padding: 14px 14px 18px; }
+            .download-actions { flex-direction: column; }
+            .download-actions .btn { width: 100%; }
+            .accelerated-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-links { gap: 6px 10px; }
+            .footer-link { font-size: 10px; }
+            .filter-bar { padding: 10px 12px; gap: 8px; }
+            .filter-chip { padding: 4px 11px; font-size: 11px; }
         }
         @media (min-width: 768px) {
-            .repo-container {
-                grid-template-columns: repeat(2, 1fr);
-            }
+            .repo-container { grid-template-columns: repeat(2, 1fr); }
         }
 
-        .hidden {
-            display: none !important;
-        }
+        .hidden { display: none !important; }
         .empty-state {
             text-align: center;
             padding: 24px 12px;
@@ -808,6 +728,27 @@
             <h1>📖 阅读 · 全版本集散地</h1>
             <p>原版 · 喵公子 · Sigma · MD3 · DIY · T · 辞晨 · 蛋蛋 · 怣疯 · Suml-1 · Archive · R · C · S · SK · Vox · Ink · Jingshiro · NG · 阅融 · PP · 🍟 · X · M · D · 墨听 · 墨本 · 墨水 · 墨读 · 夜读 · 玄卷 · 樱读 · 爱看书 · MR · MoRealm · 书享 · 开元 · 轻悦时光 · 三目阅读 · 你的益达 · 亦搜ESO · 爱看阅读 · 漫匣 · 随身听书 · 阿B听书 · 鸿蒙 · Tauri · Legado Windows · Legado Reader · macOS · 彩读 · ReadCat · Reader · Kototoro · IReader · Cmbok · Nexhub · LightRead · LightNovelReader · Wenku8 · Lumi · 墨知 · TaleTin · Aidoku · 番茄系列<br>点击展开卡片加载 · 支持 ETag 缓存 · 稳定版 + 测试版</p>
         </header>
+
+        <!-- ===== 平台筛选栏（已移除 WEB，新增 墨水屏 / 听书 / 本地 / 番茄） ===== -->
+        <div class="filter-bar">
+            <span class="filter-label">只看</span>
+            <div class="filter-chips">
+                <label class="filter-chip active"><input type="checkbox" data-platform="all" checked><span>全部</span></label>
+                <label class="filter-chip"><input type="checkbox" data-platform="android"><span>安卓</span></label>
+                <label class="filter-chip"><input type="checkbox" data-platform="ios"><span>iOS</span></label>
+                <label class="filter-chip"><input type="checkbox" data-platform="harmony"><span>鸿蒙</span></label>
+                <label class="filter-chip"><input type="checkbox" data-platform="win"><span>WIN</span></label>
+                <label class="filter-chip"><input type="checkbox" data-platform="mac"><span>MAC</span></label>
+                <label class="filter-chip"><input type="checkbox" data-platform="linux"><span>LINUX</span></label>
+                <label class="filter-chip"><input type="checkbox" data-platform="tv"><span>TV</span></label>
+                <label class="filter-chip"><input type="checkbox" data-platform="eink"><span>墨水屏</span></label>
+                <label class="filter-chip"><input type="checkbox" data-platform="audio"><span>听书</span></label>
+                <label class="filter-chip"><input type="checkbox" data-platform="local"><span>本地</span></label>
+                <label class="filter-chip"><input type="checkbox" data-platform="fanqie"><span>番茄</span></label>
+            </div>
+        </div>
+
+        <div class="filter-empty hidden" id="filterEmpty">🔍 没有匹配当前筛选的仓库，试试切换平台</div>
 
         <div class="repo-container" id="repoContainer"></div>
 
@@ -901,7 +842,7 @@
                     <a href="https://t.me/yuedur" class="footer-link" target="_blank">阅读R Telegram</a>
                     <a href="https://t.me/origoreading" class="footer-link" target="_blank">开元阅读 Telegram</a>
                     <a href="https://t.me/+yUxmPm06kHMwYzll" class="footer-link" target="_blank">Cmbok Telegram</a>
-                    <a href="https://skybook.legado1.top/" class="footer-link" target="_blank">阅读T 明月书阁</a>
+                    <a href="https://skybook1.top/" class="footer-link" target="_blank">阅读T 明月书阁</a>
                     <a href="https://qm.qq.com/q/3uxajqhz7W" class="footer-link" target="_blank">MoRealm QQ</a>
                     <a href="https://qm.qq.com/q/tuSKs7cpGw" class="footer-link" target="_blank">轻悦时光 QQ</a>
                     <a href="https://qm.qq.com/q/Vc6hPezoyY" class="footer-link" target="_blank">书享阅读 QQ</a>
@@ -913,7 +854,6 @@
                     <a href="https://qm.qq.com/q/zP4JGCd3y0" class="footer-link" target="_blank">大白亦搜 QQ</a>
                     <a href="https://eso-doc.pages.dev/" class="footer-link" target="_blank">大白版亦搜</a>
                     <a href="https://qm.qq.com/q/DQDsbkBloA" class="footer-link" target="_blank">Cmbok3 QQ</a>
-
                 </div>
             </div>
 
@@ -928,7 +868,7 @@
         // ===== 配置 =====
         const CONFIG = {
             repos: {
-                original: { name: '原版阅读', owner: 'gedoor', repo: 'legado', stableApi: 'latest', betaApi: 'tags/beta' },
+                original: { name: '原版阅读', owner: 'gedoor', repo: 'legado', stableApi: 'latest', betaApi: 'tags/beta', fallback: 'https://moshanging.lanzout.com/b01hksz7e', fallbackText: '备用下载（蓝奏云）' },
                 miaogongzi: { name: '喵公子阅读', owner: 'LegadoTeam', repo: 'legado', stableApi: 'latest', betaApi: 'tags/beta' },
                 sigma: { name: '阅读Sigma', owner: 'Luoyacheng', repo: 'legado-E', stableApi: 'latest', betaApi: 'tags/beta' },
                 md3: { name: 'MD3阅读', owner: 'HapeLee', repo: 'legado-with-MD3', stableApi: 'latest', betaApi: 'tags/beta' },
@@ -941,13 +881,9 @@
                 archive: { name: '阅读Archive', owner: 'Rimchars', repo: 'legado', stableApi: 'latest', betaApi: 'tags/beta' },
                 readingr: { name: '阅读R', owner: 'refgd', repo: 'legado', stableApi: 'latest', betaApi: 'tags/beta' },
                 readingc: { name: '阅读C', owner: 'CCSSNE', repo: 'legadoC', stableApi: 'latest', betaApi: 'tags/beta' },
-                // ===== 新增：阅读S =====
                 readings: { name: '阅读S', owner: 'Sun-QAQ', repo: 'legado', stableApi: 'latest', betaApi: 'tags/beta' },
-                // ===== 新增：阅读SK =====
                 readingsk: { name: '阅读SK', owner: 'skxingyu', repo: 'legado-sk', stableApi: 'latest', betaApi: 'tags/beta' },
-                // ===== 新增：阅读Vox =====
                 vox: { name: '阅读Vox', owner: 'Autsunset', repo: 'legado-vox', stableApi: 'latest', betaApi: 'tags/beta' },
-                // ===== 新增：阅读Ink =====
                 readingink: { name: '阅读Ink', owner: 'AirLongDian', repo: 'Legado-Ink', stableApi: 'latest', betaApi: 'tags/beta' },
                 jingshiro: { name: 'Jingshiro阅读', owner: 'Jingshiro', repo: 'legado', stableApi: 'latest', betaApi: 'tags/beta' },
                 legadong: { name: '阅读NG', owner: 'joestar817', repo: 'legado_NG', stableApi: 'latest', betaApi: 'tags/beta' },
@@ -956,17 +892,13 @@
                 shutiao: { name: '阅读🍟', owner: 'huajideshutiao', repo: 'legado', stableApi: 'latest', betaApi: 'tags/beta' },
                 legadox: { name: '阅读X', owner: 'XziXmn', repo: 'legado-X', stableApi: 'latest', betaApi: 'tags/beta' },
                 mreading: { name: '阅读M', owner: 'syq17496152', repo: 'legado', stableApi: 'latest', betaApi: 'tags/beta' },
-                // ===== 新增：阅读D =====
                 readingd: { name: '阅读D', owner: 'xindi524', repo: 'legado-sigma', stableApi: 'latest', betaApi: 'tags/beta' },
                 moting: { name: '墨听', owner: 'jwoo1982217-eng', repo: 'MoTing-Releases', stableApi: 'latest', betaApi: 'tags/beta' },
-                // ===== 新增：墨本 =====
                 moben: { name: '墨本', owner: 'Mupceet', repo: 'EssentialReader', stableApi: 'latest', betaApi: 'tags/beta' },
                 inkwell: { name: '墨水', owner: 'radiumCN', repo: 'inkwell', stableApi: 'latest', betaApi: 'tags/beta' },
-                // ===== 新增：墨读 =====
                 modu: { name: '墨读', owner: 'RoutineMiku', repo: 'MoRead-Windows', stableApi: 'latest', betaApi: 'tags/beta' },
                 nightreader: { name: '夜读', owner: 'bennytsai1234', repo: 'Night-Reader', stableApi: 'latest', betaApi: 'tags/beta' },
                 xuanjuan: { name: '玄卷', owner: '24257', repo: 'novel-helper', stableApi: 'latest', betaApi: 'tags/beta' },
-                // ===== 新增：樱读 =====
                 sakura: { name: '樱读', owner: 'akira399', repo: 'sakura-read', stableApi: 'latest', betaApi: 'tags/beta' },
                 aikanshu: { name: '爱看书', owner: 'leetomlee123', repo: 'book', stableApi: 'latest', betaApi: 'tags/beta' },
                 mr: { name: '阅读MR', owner: 'DandanLLab', repo: 'mr', stableApi: 'latest', betaApi: 'tags/beta' },
@@ -979,14 +911,11 @@
                 eso: { name: '亦搜ESO', owner: 'mabDc', repo: 'eso', stableApi: 'latest', betaApi: 'tags/beta' },
                 aikan: { name: '爱看阅读', owner: 'qucomic', repo: 'ikan_source', stableApi: 'latest', betaApi: 'tags/beta' },
                 manxia: { name: '漫匣阅读', owner: 'DaLongZhuaZi', repo: 'manxia', stableApi: 'latest', betaApi: 'tags/beta' },
-                // ===== 新增：随身听书 =====
                 ssts: { name: '随身听书', owner: 'whykang', repo: 'ssts--Android', stableApi: 'latest', betaApi: 'tags/beta' },
-                // ===== 新增：阿B听书 =====
                 abts: { name: '阿B听书', owner: 'fengqiao57', repo: 'abts', stableApi: 'latest', betaApi: 'tags/beta' },
                 hongmeng: { name: '喵公子鸿蒙阅读', owner: 'mgz0227', repo: 'legado-Harmony', stableApi: 'latest', betaApi: 'tags/beta' },
                 tauri: { name: 'Legado-Tauri', owner: 'LegadoTeam', repo: 'Legado-Tauri-Release', stableApi: 'latest', betaApi: 'tags/beta' },
                 legadowindows: { name: 'Legado Windows', owner: 'TttXxx36', repo: 'legado-windows', stableApi: 'latest', betaApi: 'tags/beta' },
-                // ===== 新增：Legado Reader =====
                 legadoreader: { name: 'Legado Reader', owner: 'hadc188', repo: 'reader', stableApi: 'latest', betaApi: 'tags/beta' },
                 legadomac: { name: 'Legado macOS', owner: 'Kequans', repo: 'legado-for-mac-pub', stableApi: 'latest', betaApi: 'tags/beta' },
                 colortxt: { name: '彩读ColorTxt', owner: 'ssnangua', repo: 'ColorTxt', stableApi: 'latest', betaApi: 'tags/beta' },
@@ -998,15 +927,11 @@
                 nexhub: { name: 'Nexhub', owner: 'nexhub-app', repo: 'Nexhub', stableApi: 'latest', betaApi: 'tags/beta' },
                 lightread: { name: 'LightRead', owner: 'yzfly', repo: 'LightRead', stableApi: 'latest', betaApi: 'tags/beta' },
                 lightnovelreader: { name: 'LightNovelReader', owner: 'dmzz-yyhyy', repo: 'LightNovelReader', stableApi: 'latest', betaApi: 'tags/beta' },
-                // ===== 新增：Wenku8 =====
                 wenku8: { name: 'Wenku8', owner: 'mikufoxxx', repo: 'Wenku8_Flutter', stableApi: 'latest', betaApi: 'tags/beta' },
                 lumi: { name: 'Lumi', owner: 'huangder', repo: 'Lumi_Books', stableApi: 'latest', betaApi: 'tags/beta' },
-                // ===== 新增：墨知 =====
                 mozhi: { name: '墨知', owner: 'ovo066', repo: 'MoRead', stableApi: 'latest', betaApi: 'tags/beta' },
-                // ===== 新增：TaleTin =====
                 taletin: { name: 'TaleTin', owner: 'lolipop54', repo: 'TaleTin', stableApi: 'latest', betaApi: 'tags/beta' },
                 aidoku: { name: 'Aidoku', owner: 'Aidoku', repo: 'Aidoku', stableApi: 'latest', betaApi: 'tags/beta' },
-                // ===== 新增：小铺·番茄 =====
                 xiaopufanqie: { name: '小铺·番茄', owner: 'ch6vip', repo: 'fqapp', stableApi: 'latest', betaApi: 'tags/beta' },
                 zhongfanqie: { name: 'Zhong·番茄', owner: 'zhongbai2333', repo: 'Tomato-Novel-Downloader', stableApi: 'latest', betaApi: 'tags/beta' },
                 pofanqie: { name: 'POf·番茄', owner: 'POf-L', repo: 'Fanqie-novel-Downloader', stableApi: 'latest', betaApi: 'tags/beta' },
@@ -1057,6 +982,84 @@
             apiConfig: { headers: { 'Accept': 'application/vnd.github.v3+json' }, cache: 'no-cache' }
         };
 
+        // ===== 平台标签映射（严格按照你给的 70 个仓库列表整理） =====
+        // 特殊标签：eink = 墨水屏，audio = 听书，local = 本地，fanqie = 番茄
+        const PLATFORM_MAP = {
+            /* ---------- 仅安卓 ---------- */
+            original: ['android'],
+            miaogongzi: ['android'],
+            sigma: ['android'],
+            md3: ['android'],
+            md3diy: ['android'],
+            t: ['android'],
+            cichen: ['android'],
+            dandan: ['android'],
+            youfeng: ['android'],
+            suml1: ['android'],
+            archive: ['android'],
+            readingr: ['android'],
+            readingc: ['android'],
+            readings: ['android'],
+            readingsk: ['android'],
+            vox: ['android'],
+            readingink: ['android', 'eink'],        // 阅读Ink：安卓 + 墨水屏
+            jingshiro: ['android'],
+            legadong: ['android'],
+            yuerong: ['android'],
+            legadopp: ['android'],
+            shutiao: ['android'],
+            legadox: ['android'],
+            mreading: ['android'],
+            readingd: ['android'],
+            moting: ['android'],
+            moben: ['android', 'eink'],            // 墨本阅读：安卓 + 墨水屏
+            inkwell: ['android'],
+            xuanjuan: ['android'],
+            sakura: ['android'],
+            aikanshu: ['android'],
+            morealm: ['android'],
+            aikan: ['android'],
+            lightnovelreader: ['android'],
+            bidabrainfanqie: ['android', 'fanqie'],  // Bidabrain·番茄
+            abts: ['android', 'audio'],              // 阿B听书：安卓 + 听书
+
+            /* ---------- 多平台 ---------- */
+            modu: ['android', 'ios', 'harmony', 'win', 'mac'],          // 墨读（原列表重复 ios 已去重）
+            nightreader: ['android', 'ios'],                            // 夜读
+            mr: ['android', 'ios', 'harmony'],                          // 阅读MR
+            shuxiang: ['android', 'ios', 'win', 'mac'],                 // 书享阅读
+            kaiyuan: ['android', 'ios', 'win', 'mac'],                  // 开元阅读
+            qysg: ['android', 'ios'],                                   // 轻悦时光
+            sanmu: ['android', 'win'],                                  // 三目阅读
+            yida: ['android', 'ios', 'win'],                            // 你的益达
+            eso: ['android', 'win', 'linux'],                           // 亦搜ESO
+            manxia: ['harmony'],                                        // 漫匣阅读
+            ssts: ['android', 'ios', 'audio'],                          // 随身听书：安卓 + iOS + 听书
+            hongmeng: ['harmony'],                                      // 喵公子鸿蒙阅读
+            tauri: ['win'],                                             // Legado-Tauri
+            legadowindows: ['win'],                                     // Legado Windows
+            legadoreader: ['win', 'mac'],                               // Legado Reader
+            legadomac: ['mac'],                                         // Legado macOS
+            colortxt: ['win', 'mac'],                                   // 彩读ColorTxt
+            readcat: ['win', 'mac'],                                    // ReadCat
+            reader: ['win'],                                            // Reader
+            kototoro: ['android', 'ios', 'win', 'mac'],                 // Kototoro
+            ireader: ['android', 'win', 'mac'],                         // IReader
+            cmbok: ['android', 'win'],                                  // Cmbok
+            nexhub: ['android', 'ios', 'harmony', 'win', 'mac'],        // Nexhub
+            lightread: ['win', 'mac'],                                  // LightRead
+            wenku8: ['android', 'ios', 'harmony'],                      // Wenku8
+            lumi: ['android', 'local'],                                 // Lumi：安卓 + 本地
+            mozhi: ['android', 'local'],                                // 墨知：安卓 + 本地
+            taletin: ['android', 'local'],                              // TaleTin：安卓 + 本地
+            aidoku: ['ios'],                                            // Aidoku
+            xiaopufanqie: ['android', 'win', 'mac', 'fanqie'],          // 小铺·番茄
+            zhongfanqie: ['win', 'fanqie'],                             // Zhong·番茄
+            pofanqie: ['android', 'ios', 'win', 'mac', 'fanqie'],       // POf·番茄
+            dlmiyfanqie: ['android', 'win', 'mac', 'linux', 'fanqie'],  // Dlmiy·番茄
+            doctoroyyfanqie: ['win', 'mac', 'fanqie']                   // Doctoroyy·番茄
+        };
+
         // ===== 工具函数 =====
         const Utils = {
             formatDate(dateString) {
@@ -1095,6 +1098,16 @@
             updateLastUpdatedTime() {
                 const el = document.getElementById('last-updated-time');
                 if (el) el.textContent = `最后更新：${new Date().toLocaleTimeString('zh-CN', { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
+            },
+            detectPlatform(name) {
+                const n = (name || '').toLowerCase();
+                if (n.endsWith('.apk')) return 'android';
+                if (n.endsWith('.ipa')) return 'ios';
+                if (n.endsWith('.hap')) return 'harmony';
+                if (n.endsWith('.exe') || n.endsWith('.msix')) return 'win';
+                if (n.endsWith('.dmg')) return 'mac';
+                if (n.endsWith('.appimage') || n.endsWith('.deb') || n.endsWith('.rpm') || n.endsWith('.snap') || n.endsWith('.tar.gz') || n.endsWith('.tar.xz')) return 'linux';
+                return null;
             }
         };
 
@@ -1171,6 +1184,91 @@
                     .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\*(.*?)\*/g, '<em>$1</em>')
                     .replace(/`(.*?)`/g, '<code>$1</code>').replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank">$1</a>')
                     .replace(/\n/g, '<br>');
+            }
+        };
+
+        // ===== 平台筛选器 =====
+        const PlatformFilter = {
+            active: new Set(['all']),
+
+            getPlatforms(repoId, cardEl) {
+                let dynamic = [];
+                if (cardEl && cardEl.dataset.detectedPlatforms) {
+                    try {
+                        const arr = JSON.parse(cardEl.dataset.detectedPlatforms);
+                        if (Array.isArray(arr)) dynamic = arr;
+                    } catch (e) {}
+                }
+                const staticList = PLATFORM_MAP[repoId] || ['android'];
+                if (!dynamic.length) return staticList;
+                return Array.from(new Set([...staticList, ...dynamic]));
+            },
+
+            match(repoId, cardEl) {
+                if (this.active.has('all')) return true;
+                const platforms = this.getPlatforms(repoId, cardEl);
+                return platforms.some(p => this.active.has(p));
+            },
+
+            apply() {
+                let visible = 0;
+                document.querySelectorAll('.repo-card').forEach(card => {
+                    const repoId = card.dataset.repoId;
+                    if (!repoId) return;
+                    const show = this.match(repoId, card);
+                    card.classList.toggle('filtered-out', !show);
+                    if (show) visible++;
+                });
+                const emptyEl = document.getElementById('filterEmpty');
+                if (emptyEl) emptyEl.classList.toggle('hidden', visible > 0);
+            },
+
+            updateChipStates() {
+                document.querySelectorAll('.filter-chip').forEach(chip => {
+                    const input = chip.querySelector('input');
+                    chip.classList.toggle('active', input.checked);
+                });
+            },
+
+            init() {
+                const chips = Array.from(document.querySelectorAll('.filter-chip'));
+                chips.forEach(chip => {
+                    const input = chip.querySelector('input');
+                    input.addEventListener('change', () => {
+                        const val = input.dataset.platform;
+                        const allChip = chips.find(c => c.querySelector('input').dataset.platform === 'all');
+                        const allInput = allChip.querySelector('input');
+
+                        if (val === 'all') {
+                            if (input.checked) {
+                                chips.forEach(c => {
+                                    const inp = c.querySelector('input');
+                                    if (inp !== input) inp.checked = false;
+                                });
+                                this.active = new Set(['all']);
+                            } else {
+                                input.checked = true;
+                                return;
+                            }
+                        } else {
+                            if (input.checked) {
+                                allInput.checked = false;
+                                this.active.delete('all');
+                                this.active.add(val);
+                            } else {
+                                this.active.delete(val);
+                                if (this.active.size === 0) {
+                                    allInput.checked = true;
+                                    this.active = new Set(['all']);
+                                }
+                            }
+                        }
+                        this.updateChipStates();
+                        this.apply();
+                    });
+                });
+                this.updateChipStates();
+                this.apply();
             }
         };
 
@@ -1313,6 +1411,22 @@
                 } else {
                     noteDiv.classList.add('hidden');
                 }
+
+                const detected = new Set();
+                (release.assets || []).forEach(a => {
+                    const p = Utils.detectPlatform(a.name);
+                    if (p) detected.add(p);
+                });
+                if (detected.size > 0) {
+                    const cardEl = document.querySelector(`.repo-card[data-repo-id="${repoId}"]`);
+                    if (cardEl) {
+                        let existing = [];
+                        try { existing = JSON.parse(cardEl.dataset.detectedPlatforms || '[]'); } catch (e) {}
+                        const merged = new Set([...existing, ...detected]);
+                        cardEl.dataset.detectedPlatforms = JSON.stringify([...merged]);
+                        PlatformFilter.apply();
+                    }
+                }
             },
 
             async loadRelease(repoId, type, force = false) {
@@ -1394,6 +1508,12 @@
                 if (!repoInfo) continue;
                 const cardDiv = document.createElement('div');
                 cardDiv.className = `repo-card ${repoId} collapsed`;
+                cardDiv.dataset.repoId = repoId;
+
+                // 备用下载按钮（有 fallback 的仓库才显示）
+                const fallbackHtml = repoInfo.fallback
+                    ? `<div class="fallback-block"><div class="fallback-hint">💡 GitHub 仓库可能已被删除或无法访问，可使用下面的备用链接</div><a href="${repoInfo.fallback}" target="_blank" rel="noopener noreferrer" class="btn btn-backup"><span>☁️</span>${repoInfo.fallbackText || '备用下载'}</a></div>`
+                    : '';
 
                 let iconEmoji = '📖';
                 if (repoId === 'sigma') iconEmoji = 'Σ';
@@ -1475,7 +1595,7 @@
                                 <div class="version-header"><div class="version-title"><span>🏆</span><h3>正式版本</h3></div><span class="version-tag tag-stable">稳定</span></div>
                                 <div id="${repoId}-stable-placeholder" class="placeholder">📦 点击展开以加载版本信息</div>
                                 <div id="${repoId}-stable-loading" class="loading hidden"><div class="spinner"></div><div>获取正式版信息...</div></div>
-                                <div id="${repoId}-stable-error" class="error hidden"><h4>⚠️ 获取失败</h4><p id="${repoId}-stable-error-message"></p><button class="btn btn-primary" onclick="ApiManager.loadRelease('${repoId}','stable', true)">重新加载</button></div>
+                                <div id="${repoId}-stable-error" class="error hidden"><h4>⚠️ 获取失败</h4><p id="${repoId}-stable-error-message"></p><button class="btn btn-primary" onclick="ApiManager.loadRelease('${repoId}','stable', true)">重新加载</button>${fallbackHtml}</div>
                                 <div id="${repoId}-stable-content" class="hidden">
                                     <div class="version-info"><div class="info-row"><span>🏷️</span><span>版本：<strong id="${repoId}-stable-version"></strong></span></div><div class="info-row"><span>📅</span><span>发布时间：<strong id="${repoId}-stable-date"></strong></span></div><div class="info-row"><span>🔖</span><span>标签：<code id="${repoId}-stable-tag"></code></span></div></div>
                                     <div id="${repoId}-stable-assets"></div>
@@ -1487,7 +1607,7 @@
                                 <div class="version-header"><div class="version-title"><span>🧪</span><h3>测试版本</h3></div><span class="version-tag tag-beta">测试</span></div>
                                 <div id="${repoId}-beta-placeholder" class="placeholder">🧪 点击展开以加载测试版</div>
                                 <div id="${repoId}-beta-loading" class="loading hidden"><div class="spinner"></div><div>获取测试版信息...</div></div>
-                                <div id="${repoId}-beta-error" class="error hidden"><h4>⚠️ 获取失败</h4><p id="${repoId}-beta-error-message"></p><button class="btn btn-primary" onclick="ApiManager.loadRelease('${repoId}','beta', true)">重新加载</button></div>
+                                <div id="${repoId}-beta-error" class="error hidden"><h4>⚠️ 获取失败</h4><p id="${repoId}-beta-error-message"></p><button class="btn btn-primary" onclick="ApiManager.loadRelease('${repoId}','beta', true)">重新加载</button>${fallbackHtml}</div>
                                 <div id="${repoId}-beta-content" class="hidden">
                                     <div class="version-info"><div class="info-row"><span>🏷️</span><span>版本：<strong id="${repoId}-beta-version"></strong></span></div><div class="info-row"><span>📅</span><span>发布时间：<strong id="${repoId}-beta-date"></strong></span></div><div class="info-row"><span>🔖</span><span>标签：<code id="${repoId}-beta-tag"></code></span></div></div>
                                     <div id="${repoId}-beta-assets"></div>
@@ -1505,7 +1625,7 @@
         function initCollapse() {
             document.querySelectorAll('.repo-card').forEach(card => {
                 const header = card.querySelector('.repo-header');
-                const repoId = card.className.split(' ').find(c => c !== 'repo-card' && c !== 'collapsed');
+                const repoId = card.dataset.repoId;
                 if (!repoId) return;
 
                 header.addEventListener('click', (e) => {
@@ -1538,6 +1658,7 @@
         // ===== 启动 =====
         document.addEventListener('DOMContentLoaded', () => {
             buildAllCards();
+            PlatformFilter.init();
             Utils.updateLastUpdatedTime();
             if (/iPhone|iPad|iPod/.test(navigator.userAgent)) document.body.style.WebkitOverflowScrolling = 'touch';
         });
