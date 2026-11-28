@@ -584,6 +584,14 @@
             background: #34d399;
             color: #0f172a;
         }
+        .tag-apk {
+            background: #3ddc84;
+            color: #0f172a;
+        }
+        .tag-linux {
+            background: #fbbf24;
+            color: #0f172a;
+        }
 
         /* ===== 更新日志 ===== */
         .release-notes {
@@ -1084,12 +1092,15 @@
                 div.textContent = t;
                 return div.innerHTML;
             },
-            isCoexistVersion(f) { return f.includes('releaseA') || f.includes('coexist') || f.includes('共存') || f.includes('qysg') || f.includes('Coexist'); },
-            isHapFile(f) { return f.toLowerCase().endsWith('.hap'); },
-            isExeFile(f) { return f.toLowerCase().endsWith('.exe'); },
-            isIpaFile(f) { return f.toLowerCase().endsWith('.ipa'); },
-            isDmgFile(f) { return f.toLowerCase().endsWith('.dmg'); },
-            isMsixFile(f) { return f.toLowerCase().endsWith('.msix'); },
+            isCoexistVersion(f) {
+                const s = f || '';
+                return s.includes('releaseA') || s.includes('coexist') || s.includes('共存') || s.includes('qysg') || s.includes('Coexist');
+            },
+            isHapFile(f) { return (f || '').toLowerCase().endsWith('.hap'); },
+            isExeFile(f) { return (f || '').toLowerCase().endsWith('.exe'); },
+            isIpaFile(f) { return (f || '').toLowerCase().endsWith('.ipa'); },
+            isDmgFile(f) { return (f || '').toLowerCase().endsWith('.dmg'); },
+            isMsixFile(f) { return (f || '').toLowerCase().endsWith('.msix'); },
             extractVersion(tag, name) {
                 if (name) { const m = name.match(/(\d+\.\d+\.\d+)/); if (m) return m[1]; }
                 if (tag) return tag.replace(/^v/, '');
@@ -1099,15 +1110,82 @@
                 const el = document.getElementById('last-updated-time');
                 if (el) el.textContent = `最后更新：${new Date().toLocaleTimeString('zh-CN', { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
             },
+            // 仅用于“平台筛选”的动态识别
             detectPlatform(name) {
                 const n = (name || '').toLowerCase();
-                if (n.endsWith('.apk')) return 'android';
+                if (!n) return null;
+
+                if (n.endsWith('.apk') || n.endsWith('.apks') || n.endsWith('.xapk') || n.endsWith('.aab')) return 'android';
                 if (n.endsWith('.ipa')) return 'ios';
                 if (n.endsWith('.hap')) return 'harmony';
-                if (n.endsWith('.exe') || n.endsWith('.msix')) return 'win';
-                if (n.endsWith('.dmg')) return 'mac';
-                if (n.endsWith('.appimage') || n.endsWith('.deb') || n.endsWith('.rpm') || n.endsWith('.snap') || n.endsWith('.tar.gz') || n.endsWith('.tar.xz')) return 'linux';
+                if (n.endsWith('.exe') || n.endsWith('.msix') || n.endsWith('.msi') || n.endsWith('.appx')) return 'win';
+                if (n.endsWith('.dmg') || n.endsWith('.pkg')) return 'mac';
+                if (n.endsWith('.appimage') || n.endsWith('.deb') || n.endsWith('.rpm') || n.endsWith('.snap')) return 'linux';
+
+                // 压缩包：按文件名关键词推断，注意先判 mac/darwin 再判 win
+                if (/\.(zip|7z|rar|tar|tgz|gz|tar\.gz|tar\.xz)$/.test(n)) {
+                    if (/macos|mac|darwin|osx/.test(n)) return 'mac';
+                    if (/linux|ubuntu|debian|fedora/.test(n)) return 'linux';
+                    if (/windows|win32|win64|win-|win_/.test(n)) return 'win';
+                    if (/android/.test(n)) return 'android';
+                    if (/ios|iphone|ipad/.test(n)) return 'ios';
+                    if (/harmony|ohos/.test(n)) return 'harmony';
+                    return 'archive';
+                }
                 return null;
+            },
+            // 用于“文件卡片”上的类型标注；识别不了返回空 label，不显示平台标签
+            getFileTypeInfo(name) {
+                const n = (name || '').toLowerCase();
+                const TAG = {
+                    apks: '<span class="tag tag-apk">安卓分包</span>',
+                    aab: '<span class="tag tag-apk">Android AAB</span>',
+                    ipa: '<span class="tag tag-ipa">iOS IPA</span>',
+                    hap: '<span class="tag tag-hap">鸿蒙 HAP</span>',
+                    exe: '<span class="tag tag-exe">Windows EXE</span>',
+                    msix: '<span class="tag tag-msix">Windows MSIX</span>',
+                    dmg: '<span class="tag tag-dmg">macOS DMG</span>',
+                    pkg: '<span class="tag tag-dmg">macOS PKG</span>',
+                    appimage: '<span class="tag tag-linux">AppImage</span>',
+                    deb: '<span class="tag tag-linux">DEB</span>',
+                    rpm: '<span class="tag tag-linux">RPM</span>',
+                    snap: '<span class="tag tag-linux">Snap</span>',
+                    jar: '<span class="tag">JAR</span>'
+                };
+
+                if (n.endsWith('.apk')) return { label: '安卓安装包', tag: '' };
+                if (n.endsWith('.apks') || n.endsWith('.xapk')) return { label: '安卓安装包（分包）', tag: TAG.apks };
+                if (n.endsWith('.aab')) return { label: 'Android 应用束', tag: TAG.aab };
+                if (n.endsWith('.ipa')) return { label: 'iOS 安装包', tag: TAG.ipa };
+                if (n.endsWith('.hap')) return { label: '鸿蒙安装包', tag: TAG.hap };
+                if (n.endsWith('.exe')) return { label: 'Windows 安装包', tag: TAG.exe };
+                if (n.endsWith('.msix') || n.endsWith('.msi') || n.endsWith('.appx')) return { label: 'Windows 安装包', tag: TAG.msix };
+                if (n.endsWith('.dmg')) return { label: 'macOS 安装包', tag: TAG.dmg };
+                if (n.endsWith('.pkg')) return { label: 'macOS 安装包', tag: TAG.pkg };
+                if (n.endsWith('.appimage')) return { label: 'Linux 可执行包', tag: TAG.appimage };
+                if (n.endsWith('.deb')) return { label: 'Linux 安装包', tag: TAG.deb };
+                if (n.endsWith('.rpm')) return { label: 'Linux 安装包', tag: TAG.rpm };
+                if (n.endsWith('.snap')) return { label: 'Linux 安装包', tag: TAG.snap };
+
+                if (/\.(zip|7z|rar|tar|tgz|gz|tar\.gz|tar\.xz)$/.test(n)) {
+                    const map = {
+                        android: '安卓压缩包',
+                        ios: 'iOS 压缩包',
+                        harmony: '鸿蒙压缩包',
+                        win: 'Windows 压缩包',
+                        mac: 'macOS 压缩包',
+                        linux: 'Linux 压缩包'
+                    };
+                    const p = Utils.detectPlatform(n);
+                    return { label: map[p] || '压缩包', tag: '' };
+                }
+                if (n.endsWith('.jar')) return { label: 'Java 程序', tag: TAG.jar };
+
+                // 说明 / 校验类文件：不标注
+                if (/\.(txt|md|json|ya?ml|sha1|sha256|asc|sig|sigstore)$/.test(n)) return { label: '', tag: '' };
+
+                // 无后缀或未知后缀：不标注平台
+                return { label: '', tag: '' };
             }
         };
 
@@ -1119,39 +1197,20 @@
             createDownloadCard(asset, repoId, releaseType) {
                 const cardId = `${repoId}-${releaseType}-${asset.id}`;
                 const acceleratedLinks = this.createAcceleratedLinks(asset.browser_download_url);
-                const isCoexist = Utils.isCoexistVersion(asset.name);
-                const isHap = Utils.isHapFile(asset.name);
-                const isExe = Utils.isExeFile(asset.name);
-                const isIpa = Utils.isIpaFile(asset.name);
-                const isDmg = Utils.isDmgFile(asset.name);
-                const isMsix = Utils.isMsixFile(asset.name);
 
-                let extraTag = '';
-                let fileTypeLabel = '安卓APK';
-                if (isHap) {
-                    extraTag = '<span class="tag tag-hap">鸿蒙HAP</span>';
-                    fileTypeLabel = '鸿蒙安装包';
-                } else if (isExe) {
-                    extraTag = '<span class="tag tag-exe">Windows EXE</span>';
-                    fileTypeLabel = 'Windows安装包';
-                } else if (isIpa) {
-                    extraTag = '<span class="tag tag-ipa">iOS IPA</span>';
-                    fileTypeLabel = 'iOS安装包';
-                } else if (isDmg) {
-                    extraTag = '<span class="tag tag-dmg">macOS DMG</span>';
-                    fileTypeLabel = 'macOS安装包';
-                } else if (isMsix) {
-                    extraTag = '<span class="tag tag-msix">Windows MSIX</span>';
-                    fileTypeLabel = 'Windows MSIX';
-                } else if (isCoexist) {
-                    extraTag = '<span class="tag tag-coexist">共存版</span>';
-                }
+                const typeInfo = Utils.getFileTypeInfo(asset.name);
+                const coexistTag = Utils.isCoexistVersion(asset.name)
+                    ? '<span class="tag tag-coexist">共存版</span>'
+                    : '';
+                const platformMeta = typeInfo.label
+                    ? `<div class="meta-item"><span>📱</span><span>${typeInfo.label}</span></div>`
+                    : '';
 
                 const card = document.createElement('div');
                 card.className = 'file-card';
                 card.innerHTML = `
-                        <div class="file-name">${Utils.escapeHtml(asset.name)}${extraTag}<span class="tag" style="background:rgba(0,0,0,0.04);">${Utils.formatFileSize(asset.size)}</span></div>
-                        <div class="file-meta"><div class="meta-item"><span>⬇️</span><span>${asset.download_count.toLocaleString()}次下载</span></div><div class="meta-item"><span>📱</span><span>${fileTypeLabel}</span></div></div>
+                        <div class="file-name">${Utils.escapeHtml(asset.name)}${typeInfo.tag}${coexistTag}<span class="tag" style="background:rgba(0,0,0,0.04);">${Utils.formatFileSize(asset.size)}</span></div>
+                        <div class="file-meta"><div class="meta-item"><span>⬇️</span><span>${(asset.download_count || 0).toLocaleString()}次下载</span></div>${platformMeta}</div>
                         <div class="download-actions"><a href="${asset.browser_download_url}" class="btn btn-primary" download="${asset.name}" target="_blank"><span>⬇️</span>直接下载</a><button class="btn btn-secondary" onclick="DownloadManager.toggleAcceleratedLinks('${cardId}', event)"><span>🚀</span>加速下载</button></div>
                         <div id="accelerated-${cardId}" class="accelerated-links"><div class="accelerated-grid">${acceleratedLinks.map(l => `<a href="${l.url}" class="btn btn-secondary" download="${asset.name}" target="_blank">${l.name}</a>`).join('')}</div><div class="custom-download"><div style="font-size:13px;margin-bottom:8px;color:#475569;">🔗 自定义加速前缀：</div><div class="custom-input"><input type="text" id="custom-url-${cardId}" placeholder="例如 https://ghproxy.net/" value="https://ghproxy.net/"><button class="btn btn-primary" onclick="DownloadManager.useCustomLink('${cardId}','${Utils.escapeHtml(asset.browser_download_url)}','${Utils.escapeHtml(asset.name)}',event)">使用</button></div></div></div>
                     `;
@@ -1391,13 +1450,13 @@
                 if (!release.assets || release.assets.length === 0) {
                     container.innerHTML = '<div class="empty-state">📭 暂无安装包文件</div>';
                 } else {
-                    const relevant = release.assets.filter(a =>
-                        a.name.endsWith('.apk') || a.name.endsWith('.hap') || a.name.endsWith('.zip') ||
-                        a.name.endsWith('.exe') || a.name.endsWith('.ipa') || a.name.endsWith('.dmg') ||
-                        a.name.endsWith('.msix') || a.name.includes('release')
-                    );
+                    const relevant = release.assets.filter(a => {
+                        const n = (a.name || '').toLowerCase();
+                        return /\.(apk|apks|xapk|aab|hap|ipa|exe|msix|msi|appx|dmg|pkg|appimage|deb|rpm|snap|zip|7z|rar|tar|tgz|gz|tar\.gz|tar\.xz|jar)$/.test(n)
+                            || n.includes('release');
+                    });
                     if (relevant.length === 0) {
-                        container.innerHTML = '<div class="empty-state">📱 暂无可下载的 APK/HAP/EXE/IPA/DMG/MSIX 文件</div>';
+                        container.innerHTML = '<div class="empty-state">📱 暂无可下载的安装包文件</div>';
                     } else {
                         relevant.forEach(asset => container.appendChild(DownloadManager.createDownloadCard(asset, repoId, type)));
                     }
