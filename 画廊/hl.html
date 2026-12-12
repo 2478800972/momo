@@ -885,7 +885,10 @@
 
             async function fetchRandomBackground() {
                 try {
-                    const resp = await fetch(BG_API_URL);
+                    const resp = await fetch(BG_API_URL, {
+            cache: 'no-store',
+            referrerPolicy: 'no-referrer'   // 关键：请求时不发送 Referer
+        });
                     if (!resp.ok) throw new Error('API请求失败');
                     const blob = await resp.blob();
                     const url = URL.createObjectURL(blob);
