@@ -76,6 +76,9 @@
             box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
             flex-wrap: wrap;
         }
+        .filter-bar + .filter-bar {
+            margin-top: -10px;
+        }
         .filter-label {
             font-size: 13px;
             font-weight: 600;
@@ -282,6 +285,8 @@
         .reeden .repo-icon { background: linear-gradient(135deg, #27ae60, #16a085); }
         .readaware .repo-icon { background: linear-gradient(135deg, #e67e22, #f39c12); }
         .anxreader .repo-icon { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+        .xmplus .repo-icon { background: linear-gradient(135deg, #e056fd, #8b5cf6); }
+        .iduanju .repo-icon { background: linear-gradient(135deg, #f43f5e, #be123c); }
 
         .repo-title h2 {
             font-size: 18px;
@@ -530,7 +535,7 @@
             border-color: #1e293b;
         }
 
-        /* ===== 备用下载按钮（新增） ===== */
+        /* ===== 备用下载按钮 ===== */
         .fallback-block {
             margin-top: 14px;
             padding-top: 14px;
@@ -742,12 +747,12 @@
     <div class="container">
         <header class="header">
             <h1>📖 阅读 · 全版本集散地</h1>
-            <p>原版 · 喵公子 · Sigma · MD3 · DIY · T · 辞晨 · 蛋蛋 · 怣疯 · Suml-1 · Archive · R · C · S · SK · Vox · Ink · Jingshiro · NG · 阅融 · PP · 🍟 · X · M · D · 墨听 · 墨本 · 墨水 · 墨读 · 夜读 · 玄卷 · 樱读 · 爱看书 · MR · MoRealm · 书享 · 开元 · 轻悦时光 · 三目阅读 · 你的益达 · 亦搜ESO · 爱看阅读 · 漫匣 · 随身听书 · 阿B听书 · 元气听书 · 提莫听书 · 鸿蒙 · Tauri · Legado Windows · Legado Reader · macOS · 彩读 · ReadCat · Reader · Kototoro · IReader · Cmbok · Nexhub · LightRead · LightNovelReader · Wenku8 · Lumi · 墨知 · 语阅 · Reeden · TaleTin · ReadAware · Anx Reader · Aidoku · 番茄系列<br>点击展开卡片加载 · 支持 ETag 缓存 · 稳定版 + 测试版</p>
+            <p>原版 · 喵公子 · Sigma · MD3 · DIY · T · 辞晨 · 蛋蛋 · 怣疯 · Suml-1 · Archive · R · C · S · SK · Vox · Ink · Jingshiro · NG · 阅融 · PP · 🍟 · X · M · D · 墨听 · 墨本 · 墨水 · 墨读 · 夜读 · 玄卷 · 樱读 · 爱看书 · MR · MoRealm · 书享 · 开元 · 轻悦时光 · 三目阅读 · 你的益达 · 亦搜ESO · 爱看阅读 · 漫匣 · 随身听书 · 阿B听书 · 元气听书 · 提莫听书 · XMPlus · 鸿蒙 · Tauri · Legado Windows · Legado Reader · macOS · 彩读 · ReadCat · Reader · Kototoro · IReader · i短剧 · Cmbok · Nexhub · LightRead · LightNovelReader · Wenku8 · Lumi · 墨知 · 语阅 · Reeden · TaleTin · ReadAware · Anx Reader · Aidoku · 番茄系列<br>点击展开卡片加载 · 支持 ETag 缓存 · 稳定版 + 测试版</p>
         </header>
 
-        <!-- ===== 平台筛选栏 ===== -->
+        <!-- ===== 平台筛选栏（系统类） ===== -->
         <div class="filter-bar">
-            <span class="filter-label">只看</span>
+            <span class="filter-label">系统</span>
             <div class="filter-chips">
                 <label class="filter-chip active"><input type="checkbox" data-platform="all" checked><span>全部</span></label>
                 <label class="filter-chip"><input type="checkbox" data-platform="android"><span>安卓</span></label>
@@ -757,6 +762,13 @@
                 <label class="filter-chip"><input type="checkbox" data-platform="mac"><span>MAC</span></label>
                 <label class="filter-chip"><input type="checkbox" data-platform="linux"><span>LINUX</span></label>
                 <label class="filter-chip"><input type="checkbox" data-platform="tv"><span>TV</span></label>
+            </div>
+        </div>
+
+        <!-- ===== 平台筛选栏（功能类） ===== -->
+        <div class="filter-bar">
+            <span class="filter-label">功能</span>
+            <div class="filter-chips">
                 <label class="filter-chip"><input type="checkbox" data-platform="eink"><span>墨水屏</span></label>
                 <label class="filter-chip"><input type="checkbox" data-platform="audio"><span>听书</span></label>
                 <label class="filter-chip"><input type="checkbox" data-platform="local"><span>本地</span></label>
@@ -820,6 +832,7 @@
                     <a href="https://github.com/fengqiao57/abts" class="footer-link" target="_blank">阿B听书</a>
                     <a href="https://github.com/kejichangqing/yuanqitingshu" class="footer-link" target="_blank">元气听书</a>
                     <a href="https://github.com/kxdebug/Timbre" class="footer-link" target="_blank">提莫听书</a>
+                    <a href="https://github.com/teikengstudio/XMPlus" class="footer-link" target="_blank">XMPlus</a>
                     <a href="https://github.com/mgz0227/legado-Harmony" class="footer-link" target="_blank">鸿蒙</a>
                     <a href="https://github.com/LegadoTeam/Legado-Tauri-Release" class="footer-link" target="_blank">Tauri</a>
                     <a href="https://github.com/TttXxx36/legado-windows" class="footer-link" target="_blank">Legado Windows</a>
@@ -830,6 +843,7 @@
                     <a href="https://github.com/user-A100/books-reader" class="footer-link" target="_blank">Reader</a>
                     <a href="https://github.com/Kototoro-app/Kototoro" class="footer-link" target="_blank">Kototoro</a>
                     <a href="https://github.com/IReaderorg/IReader" class="footer-link" target="_blank">IReader</a>
+                    <a href="https://github.com/my-name-is-alan/iDuanJu" class="footer-link" target="_blank">i短剧</a>
                     <a href="https://github.com/hlning/cmbok_app" class="footer-link" target="_blank">Cmbok</a>
                     <a href="https://github.com/nexhub-app/Nexhub" class="footer-link" target="_blank">Nexhub</a>
                     <a href="https://github.com/yzfly/LightRead" class="footer-link" target="_blank">LightRead</a>
@@ -939,6 +953,7 @@
                 abts: { name: '阿B听书', owner: 'fengqiao57', repo: 'abts', stableApi: 'latest', betaApi: 'tags/beta' },
                 yuanqitingshu: { name: '元气听书', owner: 'kejichangqing', repo: 'yuanqitingshu', stableApi: 'latest', betaApi: 'tags/beta' },
                 timbre: { name: '提莫听书', owner: 'kxdebug', repo: 'Timbre', stableApi: 'latest', betaApi: 'tags/beta' },
+                xmplus: { name: 'XMPlus', owner: 'teikengstudio', repo: 'XMPlus', stableApi: 'latest', betaApi: 'tags/beta' },
                 hongmeng: { name: '喵公子鸿蒙阅读', owner: 'mgz0227', repo: 'legado-Harmony', stableApi: 'latest', betaApi: 'tags/beta' },
                 tauri: { name: 'Legado-Tauri', owner: 'LegadoTeam', repo: 'Legado-Tauri-Release', stableApi: 'latest', betaApi: 'tags/beta' },
                 legadowindows: { name: 'Legado Windows', owner: 'TttXxx36', repo: 'legado-windows', stableApi: 'latest', betaApi: 'tags/beta' },
@@ -949,6 +964,7 @@
                 reader: { name: 'Reader', owner: 'user-A100', repo: 'books-reader', stableApi: 'latest', betaApi: 'tags/beta' },
                 kototoro: { name: 'Kototoro', owner: 'Kototoro-app', repo: 'Kototoro', stableApi: 'latest', betaApi: 'tags/beta' },
                 ireader: { name: 'IReader', owner: 'IReaderorg', repo: 'IReader', stableApi: 'latest', betaApi: 'tags/beta' },
+                iduanju: { name: 'i短剧', owner: 'my-name-is-alan', repo: 'iDuanJu', stableApi: 'latest', betaApi: 'tags/beta' },
                 cmbok: { name: 'Cmbok', owner: 'hlning', repo: 'cmbok_app', stableApi: 'latest', betaApi: 'tags/beta' },
                 nexhub: { name: 'Nexhub', owner: 'nexhub-app', repo: 'Nexhub', stableApi: 'latest', betaApi: 'tags/beta' },
                 lightread: { name: 'LightRead', owner: 'yzfly', repo: 'LightRead', stableApi: 'latest', betaApi: 'tags/beta' },
@@ -1053,6 +1069,7 @@
             abts: ['android', 'audio'],
             yuanqitingshu: ['android', 'audio'],
             timbre: ['android', 'ios', 'audio'],
+            xmplus: ['android', 'win', 'audio'],
 
             /* ---------- 多平台 ---------- */
             modu: ['android', 'ios', 'harmony', 'win', 'mac'],
@@ -1076,6 +1093,7 @@
             reader: ['win'],
             kototoro: ['android', 'ios', 'win', 'mac'],
             ireader: ['android', 'win', 'mac'],
+            iduanju: ['android', 'ios', 'win', 'mac'],
             cmbok: ['android', 'win'],
             nexhub: ['android', 'ios', 'harmony', 'win', 'mac'],
             lightread: ['win', 'mac'],
@@ -1563,6 +1581,7 @@
                 'abts',
                 'yuanqitingshu',
                 'timbre',
+                'xmplus',
                 'hongmeng',
                 'tauri',
                 'legadowindows',
@@ -1573,6 +1592,7 @@
                 'reader',
                 'kototoro',
                 'ireader',
+                'iduanju',
                 'cmbok',
                 'nexhub',
                 'lightread',
@@ -1644,11 +1664,13 @@
                 else if (repoId === 'abts') iconEmoji = '🎧';
                 else if (repoId === 'yuanqitingshu') iconEmoji = '🎧';
                 else if (repoId === 'timbre') iconEmoji = '🍄';
+                else if (repoId === 'xmplus') iconEmoji = '📻';
                 else if (repoId === 'miaogongzi') iconEmoji = '🐱';
                 else if (repoId === 'legadong') iconEmoji = '🆕';
                 else if (repoId === 'yuerong') iconEmoji = '📕';
                 else if (repoId === 'legadopp') iconEmoji = '📒';
                 else if (repoId === 'ireader') iconEmoji = '📘';
+                else if (repoId === 'iduanju') iconEmoji = '🎬';
                 else if (repoId === 'lightnovelreader') iconEmoji = '📙';
                 else if (repoId === 'wenku8') iconEmoji = '📚';
                 else if (repoId === 'lumi') iconEmoji = '💡';
